@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f6fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7f6fc;
+  --border-subtle: #eae8f4;
+  --border-strong: #d8d4ea;
+  --text-primary: #1a1630;
+  --text-secondary: #524d6e;
+  --text-muted: #787394;
+  --accent: #6d3df5;
+  --accent-hover: #5b21b6;
+  --accent-soft: #f1ecff;
+  --accent-border: #dfd6fe;
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(52rem 30rem at 6% 12%, rgba(167, 139, 250, 0.22), transparent 65%),
+    radial-gradient(48rem 28rem at 95% 8%, rgba(124, 58, 237, 0.18), transparent 65%),
+    radial-gradient(56rem 32rem at 0% 96%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(44rem 28rem at 92% 94%, rgba(192, 132, 252, 0.18), transparent 65%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family:
+    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Override root container background from bg-slate-50 so ambient glow shows */
+body > div.min-h-screen {
+  background-color: transparent;
+}
+
+code,
+pre,
+.font-mono {
+  font-family:
+    "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* --- Typography Hierarchy & Text Polish --- */
+header h1 {
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+header p {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #5d577a;
+}
+
+main section h2 {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: #18142e;
+}
+
+main section h3 {
+  letter-spacing: 0.05em;
+  color: #5c5678;
+}
+
+main section p {
+  line-height: 1.6;
+}
+
+main section[aria-labelledby="problem-heading"] > p {
+  font-size: 0.8125rem;
+  color: #4b4566;
+}
+
+main section[aria-labelledby="problem-heading"] .font-mono {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+[aria-label="Binary Search array cells"] > div > span:first-child {
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: #6e688a;
+}
+
+[aria-label="Binary Search array cells"] > div > span:nth-child(2) {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+section[aria-labelledby="checkpoints-heading"] li > div > div:first-child {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1d1836;
+}
+
+section[aria-labelledby="checkpoints-heading"] li > div > div:last-child {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #655f80;
+}
+
+section[aria-labelledby="tutor-panel-heading"] .whitespace-pre-wrap {
+  font-size: 0.90625rem;
+  line-height: 1.62;
+  letter-spacing: -0.004em;
+}
+
+section[aria-labelledby="tutor-panel-heading"] .bg-slate-50 .whitespace-pre-wrap {
+  color: #231e3d;
+}
+
+section[aria-labelledby="tutor-panel-heading"] form label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #3b3557;
+}
+
+#learner-attempt-input {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #18142e;
+}
+
+#learner-attempt-input::placeholder {
+  color: #8c86a6;
+}
+
+button {
+  letter-spacing: -0.01em;
+}
+
+:where(button, a, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:where(button, textarea, input:not([type="checkbox"], [type="radio"]), summary) {
+  min-block-size: var(--target-size);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native details disclosure styling without placing headings inside summary */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary .disclosure-chevron {
+  transition: transform 0.18s ease;
+}
+
+details[open] > summary .disclosure-chevron {
+  transform: rotate(90deg);
+}
+
+/* --- Liquid Glass Theme (Pure CSS Overrides) --- */
+
+/* Top Header */
+header.sticky {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 -1px 0 rgba(109, 61, 245, 0.08),
+    0 8px 24px -10px rgba(76, 52, 168, 0.14);
+}
+
+/* Brand mark icon box */
+header .bg-slate-900 {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px -4px rgba(109, 61, 245, 0.42);
+}
+
+header h1 {
+  color: #17132b;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  color: var(--text-muted);
+}
+
+/* Header Start New Run primary CTA button */
+header button:last-of-type {
+  background: linear-gradient(135deg, #7444f8 0%, #5b21b6 100%);
+  color: #ffffff;
+  border-color: transparent;
+  border-radius: 12px;
+  padding-inline: 14px;
+  box-shadow: 0 6px 16px -4px rgba(109, 61, 245, 0.45);
+}
+
+header button:last-of-type:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6d3df5 0%, #4c1d95 100%);
+  box-shadow: 0 8px 20px -4px rgba(109, 61, 245, 0.55);
+}
+
+header button:last-of-type svg {
+  color: #ffffff;
+}
+
+/* Secondary Default Problem button in header */
+header button:not(:last-of-type) {
+  background-color: #ffffff;
+  border-color: var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(46, 35, 102, 0.05);
+}
+
+header button:not(:last-of-type):hover:not(:disabled) {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* Main Liquid Glass Cards */
+main section.rounded-xl {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(109, 61, 245, 0.06),
+    0 18px 40px -16px rgba(76, 52, 168, 0.16),
+    0 4px 12px -2px rgba(20, 16, 48, 0.05);
+}
+
+/* Section heading icons */
+main section svg.text-blue-600,
+main section .text-blue-600 {
+  color: var(--accent);
+}
+
+/* Target & status pills */
+main .bg-blue-50.text-blue-800 {
+  background-color: var(--accent-soft);
+  color: #5b21b6;
+  border: 1px solid var(--accent-border);
+  border-radius: 9999px;
+}
+
+main .bg-blue-50.text-blue-700 {
+  background-color: #ecfdf5;
+  color: #047857;
+  border-radius: 9999px;
+}
+
+/* Problem code display container */
+main section[aria-labelledby="problem-heading"] .bg-slate-50 {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Visualizer header badge */
+section[aria-labelledby="visualizer-heading"] .bg-slate-100 {
+  background-color: rgba(241, 236, 255, 0.82);
+  color: #5b21b6;
+  border: 1px solid rgba(223, 214, 254, 0.9);
+}
+
+/* 9 Array Cells — Frosted Liquid Glass Tiles */
+[aria-label="Binary Search array cells"] > div {
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -4px rgba(82, 63, 165, 0.1);
+}
+
+[aria-label="Binary Search array cells"] > div:hover {
+  border-color: rgba(167, 139, 250, 0.65);
+  transform: translateY(-1px);
+}
+
+[aria-label="Binary Search array cells"] > div.border-blue-600 {
+  border-color: var(--accent);
+  background: linear-gradient(
+    160deg,
+    rgba(241, 236, 255, 0.9) 0%,
+    rgba(233, 224, 255, 0.7) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 3px rgba(109, 61, 245, 0.16);
+}
+
+[aria-label="Binary Search array cells"] > div.border-blue-600 .text-blue-700 {
+  color: #5b21b6;
+}
+
+[aria-label="Binary Search array cells"] .bg-blue-600 {
+  background-color: var(--accent);
+}
+
+/* Pointer legend / cell pills (L green, M lavender, H pink) */
+section[aria-labelledby="visualizer-heading"] .bg-amber-100 {
+  background-color: rgba(220, 252, 231, 0.85);
+  color: #166534;
+}
+
+section[aria-labelledby="visualizer-heading"] .bg-blue-100 {
+  background-color: rgba(237, 233, 254, 0.88);
+  color: #5b21b6;
+}
+
+section[aria-labelledby="visualizer-heading"] .bg-violet-100 {
+  background-color: rgba(252, 231, 243, 0.88);
+  color: #9d174d;
+}
+
+section[aria-labelledby="visualizer-heading"] > div.bg-slate-50 {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.78);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Reasoning Checkpoints */
+section[aria-labelledby="checkpoints-heading"] > div span.rounded-full {
+  background-color: rgba(241, 236, 255, 0.82);
+  color: #5b21b6;
+  border: 1px solid rgba(223, 214, 254, 0.9);
+}
+
+section[aria-labelledby="checkpoints-heading"] li {
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(10px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+section[aria-labelledby="checkpoints-heading"] li.border-emerald-200 {
+  background: rgba(240, 253, 244, 0.76);
+  border-color: rgba(187, 247, 208, 0.9);
+}
+
+/* Tutor Session Panel */
+section[aria-labelledby="tutor-panel-heading"] > div:first-child {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  border-bottom-color: rgba(255, 255, 255, 0.72);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+/* Status chips inside tutor strip */
+section[aria-labelledby="tutor-panel-heading"] > div:first-child .rounded-md {
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(46, 35, 102, 0.05);
+}
+
+/* Tutor Avatar & Bubbles */
+section[aria-labelledby="tutor-panel-heading"] .bg-slate-900 {
+  background-color: rgba(241, 236, 255, 0.85);
+  color: var(--accent);
+  border: 1px solid rgba(223, 214, 254, 0.95);
+  border-radius: 12px;
+}
+
+section[aria-labelledby="tutor-panel-heading"] .bg-slate-50.border-slate-200 {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -4px rgba(76, 52, 168, 0.08);
+}
+
+section[aria-labelledby="tutor-panel-heading"] .bg-blue-600.text-white {
+  background: linear-gradient(135deg, rgba(116, 68, 248, 0.94) 0%, rgba(91, 33, 182, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 20px -6px rgba(109, 61, 245, 0.45);
+}
+
+section[aria-labelledby="tutor-panel-heading"] .bg-blue-100.text-blue-700 {
+  background-color: rgba(241, 236, 255, 0.85);
+  color: var(--accent);
+  border-radius: 12px;
+}
+
+/* Form Input & Buttons */
+section[aria-labelledby="tutor-panel-heading"] form {
+  background: rgba(255, 255, 255, 0.45);
+  border-top-color: rgba(255, 255, 255, 0.72);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+#learner-attempt-input {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 2px rgba(26, 22, 48, 0.04),
+    0 2px 6px rgba(76, 52, 168, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+#learner-attempt-input:focus {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(109, 61, 245, 0.14);
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #7444f8 0%, #5b21b6 100%);
+  border-radius: 12px;
+  padding-inline: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px -4px rgba(109, 61, 245, 0.42);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6d3df5 0%, #4c1d95 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 20px -4px rgba(109, 61, 245, 0.52);
+}
+
+section[aria-labelledby="tutor-panel-heading"] form button[type="button"] {
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+section[aria-labelledby="tutor-panel-heading"] form button[type="button"]:hover:not(:disabled) {
+  background-color: rgba(241, 236, 255, 0.85);
+  border-color: var(--accent-border);
+  color: #5b21b6;
+}
+
+/* Telemetry & End-of-Run Liquid Glass Inner Tiles */
+section[aria-labelledby="summary-heading"] .bg-slate-50,
+section[aria-labelledby="telemetry-section-heading"] dl > div,
+section[aria-labelledby="telemetry-section-heading"] .bg-slate-50,
+section[aria-labelledby="telemetry-section-heading"] button {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+section[aria-labelledby="summary-heading"] .bg-slate-900 {
+  background: linear-gradient(135deg, #7444f8 0%, #5b21b6 100%);
+  border-radius: 12px;
+}
+
+section[aria-labelledby="telemetry-section-heading"] button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background-color: rgba(241, 236, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
